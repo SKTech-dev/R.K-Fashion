@@ -15,6 +15,7 @@ export default defineConfig({
     url: `${origin}/api/portfolio`,
     env: {
       PORTFOLIO_DATA_DIR: dataDir, PORTFOLIO_SEED_DEMO: 'true', DATABASE_URL: '', SUPABASE_URL: '', SUPABASE_SERVICE_ROLE_KEY: '',
+      CLOUDINARY_CLOUD_NAME: '', CLOUDINARY_API_KEY: '', CLOUDINARY_API_SECRET: '',
       ADMIN_AUTH: 'local', ADMIN_EMAIL: 'test-owner@example.com', ADMIN_PASSWORD: 'test-only-studio-password-27', SITE_ORIGIN: origin, COOKIE_SECURE: 'false',
     },
     timeout: 35_000,

@@ -13,7 +13,7 @@ function CampaignHero() {
   const reduced = useReducedMotion();
   const index = selected % (banners.length || 1);
   const slide = banners[index];
-  const firstImage = slide?.image === '/images/campaign-01.webp';
+  const firstImage = index === 0;
   const step = (direction: number) => setSelected((current) => (current % banners.length + direction + banners.length) % banners.length);
 
   useEffect(() => {

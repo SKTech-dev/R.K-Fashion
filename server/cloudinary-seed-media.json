@@ -1,0 +1,308 @@
+[
+  {
+    "file": "campaign-01.webp",
+    "name": "Campaign 01",
+    "objectKey": "rk-fashion/campaign-01",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147603/rk-fashion/campaign-01.webp",
+    "width": 1800,
+    "height": 750,
+    "bytes": 68438
+  },
+  {
+    "file": "campaign-02.webp",
+    "name": "Campaign 02",
+    "objectKey": "rk-fashion/campaign-02",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147603/rk-fashion/campaign-02.webp",
+    "width": 1800,
+    "height": 750,
+    "bytes": 86334
+  },
+  {
+    "file": "campaign-03.webp",
+    "name": "Campaign 03",
+    "objectKey": "rk-fashion/campaign-03",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147601/rk-fashion/campaign-03.webp",
+    "width": 1800,
+    "height": 750,
+    "bytes": 91768
+  },
+  {
+    "file": "collection-01-detail.webp",
+    "name": "Collection 01 Detail",
+    "objectKey": "rk-fashion/collection-01-detail",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147602/rk-fashion/collection-01-detail.webp",
+    "width": 760,
+    "height": 824,
+    "bytes": 25116
+  },
+  {
+    "file": "collection-01.webp",
+    "name": "Collection 01",
+    "objectKey": "rk-fashion/collection-01",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147604/rk-fashion/collection-01.webp",
+    "width": 1060,
+    "height": 1325,
+    "bytes": 60544
+  },
+  {
+    "file": "collection-02-detail.webp",
+    "name": "Collection 02 Detail",
+    "objectKey": "rk-fashion/collection-02-detail",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147604/rk-fashion/collection-02-detail.webp",
+    "width": 760,
+    "height": 824,
+    "bytes": 66542
+  },
+  {
+    "file": "collection-02.webp",
+    "name": "Collection 02",
+    "objectKey": "rk-fashion/collection-02",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147604/rk-fashion/collection-02.webp",
+    "width": 1060,
+    "height": 1325,
+    "bytes": 154490
+  },
+  {
+    "file": "collection-03-detail.webp",
+    "name": "Collection 03 Detail",
+    "objectKey": "rk-fashion/collection-03-detail",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147604/rk-fashion/collection-03-detail.webp",
+    "width": 760,
+    "height": 824,
+    "bytes": 84874
+  },
+  {
+    "file": "collection-03.webp",
+    "name": "Collection 03",
+    "objectKey": "rk-fashion/collection-03",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147605/rk-fashion/collection-03.webp",
+    "width": 1060,
+    "height": 1325,
+    "bytes": 118960
+  },
+  {
+    "file": "look-01-detail.webp",
+    "name": "Look 01 Detail",
+    "objectKey": "rk-fashion/look-01-detail",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147605/rk-fashion/look-01-detail.webp",
+    "width": 445,
+    "height": 497,
+    "bytes": 7394
+  },
+  {
+    "file": "look-01.webp",
+    "name": "Look 01",
+    "objectKey": "rk-fashion/look-01",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147605/rk-fashion/look-01.webp",
+    "width": 636,
+    "height": 956,
+    "bytes": 22696
+  },
+  {
+    "file": "look-02-detail.webp",
+    "name": "Look 02 Detail",
+    "objectKey": "rk-fashion/look-02-detail",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147605/rk-fashion/look-02-detail.webp",
+    "width": 445,
+    "height": 497,
+    "bytes": 9352
+  },
+  {
+    "file": "look-02.webp",
+    "name": "Look 02",
+    "objectKey": "rk-fashion/look-02",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147606/rk-fashion/look-02.webp",
+    "width": 636,
+    "height": 956,
+    "bytes": 20876
+  },
+  {
+    "file": "look-03-detail.webp",
+    "name": "Look 03 Detail",
+    "objectKey": "rk-fashion/look-03-detail",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147606/rk-fashion/look-03-detail.webp",
+    "width": 445,
+    "height": 497,
+    "bytes": 12172
+  },
+  {
+    "file": "look-03.webp",
+    "name": "Look 03",
+    "objectKey": "rk-fashion/look-03",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147606/rk-fashion/look-03.webp",
+    "width": 636,
+    "height": 956,
+    "bytes": 24504
+  },
+  {
+    "file": "look-04-detail.webp",
+    "name": "Look 04 Detail",
+    "objectKey": "rk-fashion/look-04-detail",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147606/rk-fashion/look-04-detail.webp",
+    "width": 445,
+    "height": 497,
+    "bytes": 15320
+  },
+  {
+    "file": "look-04.webp",
+    "name": "Look 04",
+    "objectKey": "rk-fashion/look-04",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147607/rk-fashion/look-04.webp",
+    "width": 636,
+    "height": 956,
+    "bytes": 34438
+  },
+  {
+    "file": "look-05-detail.webp",
+    "name": "Look 05 Detail",
+    "objectKey": "rk-fashion/look-05-detail",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147607/rk-fashion/look-05-detail.webp",
+    "width": 445,
+    "height": 497,
+    "bytes": 22974
+  },
+  {
+    "file": "look-05.webp",
+    "name": "Look 05",
+    "objectKey": "rk-fashion/look-05",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147607/rk-fashion/look-05.webp",
+    "width": 636,
+    "height": 956,
+    "bytes": 62584
+  },
+  {
+    "file": "look-06-detail.webp",
+    "name": "Look 06 Detail",
+    "objectKey": "rk-fashion/look-06-detail",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147607/rk-fashion/look-06-detail.webp",
+    "width": 445,
+    "height": 497,
+    "bytes": 18710
+  },
+  {
+    "file": "look-06.webp",
+    "name": "Look 06",
+    "objectKey": "rk-fashion/look-06",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147609/rk-fashion/look-06.webp",
+    "width": 636,
+    "height": 956,
+    "bytes": 44136
+  },
+  {
+    "file": "look-07-detail.webp",
+    "name": "Look 07 Detail",
+    "objectKey": "rk-fashion/look-07-detail",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147609/rk-fashion/look-07-detail.webp",
+    "width": 445,
+    "height": 497,
+    "bytes": 24408
+  },
+  {
+    "file": "look-07.webp",
+    "name": "Look 07",
+    "objectKey": "rk-fashion/look-07",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147609/rk-fashion/look-07.webp",
+    "width": 636,
+    "height": 956,
+    "bytes": 48958
+  },
+  {
+    "file": "look-08-detail.webp",
+    "name": "Look 08 Detail",
+    "objectKey": "rk-fashion/look-08-detail",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147609/rk-fashion/look-08-detail.webp",
+    "width": 445,
+    "height": 497,
+    "bytes": 23678
+  },
+  {
+    "file": "look-08.webp",
+    "name": "Look 08",
+    "objectKey": "rk-fashion/look-08",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147610/rk-fashion/look-08.webp",
+    "width": 636,
+    "height": 956,
+    "bytes": 42296
+  },
+  {
+    "file": "look-09-detail.webp",
+    "name": "Look 09 Detail",
+    "objectKey": "rk-fashion/look-09-detail",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147610/rk-fashion/look-09-detail.webp",
+    "width": 445,
+    "height": 497,
+    "bytes": 13880
+  },
+  {
+    "file": "look-09.webp",
+    "name": "Look 09",
+    "objectKey": "rk-fashion/look-09",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147610/rk-fashion/look-09.webp",
+    "width": 636,
+    "height": 956,
+    "bytes": 28376
+  },
+  {
+    "file": "look-10-detail.webp",
+    "name": "Look 10 Detail",
+    "objectKey": "rk-fashion/look-10-detail",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147610/rk-fashion/look-10-detail.webp",
+    "width": 445,
+    "height": 497,
+    "bytes": 20514
+  },
+  {
+    "file": "look-10.webp",
+    "name": "Look 10",
+    "objectKey": "rk-fashion/look-10",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147611/rk-fashion/look-10.webp",
+    "width": 636,
+    "height": 956,
+    "bytes": 54006
+  },
+  {
+    "file": "look-11-detail.webp",
+    "name": "Look 11 Detail",
+    "objectKey": "rk-fashion/look-11-detail",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147611/rk-fashion/look-11-detail.webp",
+    "width": 445,
+    "height": 497,
+    "bytes": 24932
+  },
+  {
+    "file": "look-11.webp",
+    "name": "Look 11",
+    "objectKey": "rk-fashion/look-11",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147612/rk-fashion/look-11.webp",
+    "width": 636,
+    "height": 956,
+    "bytes": 45114
+  },
+  {
+    "file": "look-12-detail.webp",
+    "name": "Look 12 Detail",
+    "objectKey": "rk-fashion/look-12-detail",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147612/rk-fashion/look-12-detail.webp",
+    "width": 445,
+    "height": 497,
+    "bytes": 12024
+  },
+  {
+    "file": "look-12.webp",
+    "name": "Look 12",
+    "objectKey": "rk-fashion/look-12",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147612/rk-fashion/look-12.webp",
+    "width": 636,
+    "height": 956,
+    "bytes": 26772
+  },
+  {
+    "file": "studio.webp",
+    "name": "Studio",
+    "objectKey": "rk-fashion/studio",
+    "url": "https://res.cloudinary.com/dkyv6zp0a/image/upload/v1796147612/rk-fashion/studio.webp",
+    "width": 1800,
+    "height": 1200,
+    "bytes": 99344
+  }
+]

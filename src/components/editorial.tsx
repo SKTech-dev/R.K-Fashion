@@ -110,7 +110,7 @@ export function Seo({ title, description, image, noIndex = false }: { title?: st
     const link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]') || document.createElement('link');
     const origin = link.href ? new URL(link.href).origin : window.location.origin;
     const canonical = new URL(pathname === '/about' ? '/our-story' : pathname.replace(/\/+$/, '') || '/', origin).href;
-    const hero = new URL(image || '/images/campaign-01.webp', origin).href;
+    const hero = new URL(image || brand.storyImage || '/images/campaign-01.webp', origin).href;
     for (const [key, value] of Object.entries({ description: description || brand.description, 'og:title': pageTitle, 'og:description': description || brand.description, 'og:url': canonical, 'og:image': hero, robots: noIndex ? 'noindex, nofollow' : 'index, follow' })) {
       const attribute = key.startsWith('og:') ? 'property' : 'name';
       const element = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`) || document.createElement('meta');
@@ -129,10 +129,16 @@ export function Picture({ src, alt, eager = false, sizes = '(max-width: 640px) 9
   const builtIn = src.match(/^\/images\/(campaign-\d+|collection-\d+|look-\d+|studio)\.webp$/);
   const key = builtIn?.[1] || '';
   const widths = key.startsWith('look') ? [320, 636] : (key.startsWith('collection') ? [520, 1060] : [850, 1800]);
+  const cloudinary = src.match(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(v\d+\/.+)$/);
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [src]);
   if (failed || !src) return <span role="img" aria-label={alt || 'Image unavailable'} className={`image-unavailable ${rest.className || ''}`}><span>Image unavailable</span></span>;
-  return <img {...rest} src={src} alt={alt} sizes={builtIn ? sizes : undefined} srcSet={builtIn ? `/images/${key}-sm.webp ${widths[0]}w, ${src} ${widths[1]}w` : undefined} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFailed(true)} />;
+  const srcSet = builtIn
+    ? `/images/${key}-sm.webp ${widths[0]}w, ${src} ${widths[1]}w`
+    : cloudinary
+      ? [480, 960, 1600].map((w) => `${cloudinary[1]}f_auto,q_auto,w_${w},c_limit/${cloudinary[2]} ${w}w`).join(', ')
+      : undefined;
+  return <img {...rest} src={src} alt={alt} sizes={srcSet ? sizes : undefined} srcSet={srcSet} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFailed(true)} />;
 }
 
 export function Kicker({ children, ruled = false }: { children: ReactNode; ruled?: boolean }) {

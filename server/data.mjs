@@ -1,15 +1,50 @@
 import 'dotenv/config';
 import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { PGlite } from '@electric-sql/pglite';
 import pg from 'pg';
+import { cloudinaryEnabled } from './cloudinary.mjs';
 
 export const dataDir = path.resolve(process.env.PORTFOLIO_DATA_DIR || '.portfolio-data');
 export const mediaDir = path.join(dataDir, 'media');
 export const kinds = ['banners', 'collections', 'designs', 'gallery'];
 export const seed = JSON.parse(await readFile(new URL('../src/content/seed.json', import.meta.url), 'utf8'));
+const seedMedia = JSON.parse(await readFile(new URL('cloudinary-seed-media.json', import.meta.url), 'utf8'));
 const schema = await readFile(new URL('schema.sql', import.meta.url), 'utf8');
+
+const localToCloud = new Map(seedMedia.map((item) => [`/images/${item.file}`, item.url]));
+
+async function registerSeedMedia(tx) {
+  if (!cloudinaryEnabled) return;
+  for (const item of seedMedia) {
+    await tx.query(
+      'insert into studio.media (id, object_key, name, url, storage, width, height, bytes) values ($1,$2,$3,$4,$5,$6,$7,$8) on conflict do nothing',
+      [randomUUID(), item.objectKey, item.name, item.url, 'cloudinary', item.width, item.height, item.bytes],
+    );
+  }
+}
+
+function migrateEntryImages(data) {
+  let changed = false;
+  const next = { ...data };
+  for (const field of ['storyImage', 'image']) {
+    if (typeof next[field] === 'string' && localToCloud.has(next[field])) {
+      next[field] = localToCloud.get(next[field]);
+      changed = true;
+    }
+  }
+  if (Array.isArray(next.images)) {
+    next.images = next.images.map((photo) => {
+      if (photo && typeof photo.url === 'string' && localToCloud.has(photo.url)) {
+        changed = true;
+        return { ...photo, url: localToCloud.get(photo.url) };
+      }
+      return photo;
+    });
+  }
+  return changed ? next : null;
+}
 
 export async function openDatabase() {
   if (process.env.DATABASE_URL) {
@@ -73,17 +108,31 @@ export async function initialize(db) {
         }
         await tx.query("insert into studio.settings (key, value) values ('rk_contact_seeded', '1')");
       }
+      const { rows: cloudSeeded } = await tx.query("select value from studio.settings where key = 'rk_cloudinary_seed_v1'");
+      if (!cloudSeeded.length) {
+        const { rows: entries } = await tx.query('select kind, id, data from studio.entries');
+        for (const row of entries) {
+          const updated = migrateEntryImages(row.data);
+          if (updated) {
+            await tx.query('update studio.entries set data = $1, updated_at = now() where kind = $2 and id = $3', [JSON.stringify(updated), row.kind, row.id]);
+          }
+        }
+        await registerSeedMedia(tx);
+        await tx.query("insert into studio.settings (key, value) values ('rk_cloudinary_seed_v1', '1')");
+      }
       return rows[0].value;
     }
 
     const key = randomBytes(32).toString('hex');
     await tx.query("insert into studio.settings (key, value) values ('ip_hash_key', $1)", [key]);
     await tx.query("insert into studio.settings (key, value) values ('rk_contact_seeded', '1')");
+    await tx.query("insert into studio.settings (key, value) values ('rk_cloudinary_seed_v1', '1')");
     await tx.query("insert into studio.entries (kind, id, data) values ('brand', 'studio', $1)", [JSON.stringify(seed.brand)]);
     if (process.env.PORTFOLIO_SEED_DEMO !== 'false') {
       for (const kind of kinds) for (const entry of seed[kind]) {
         await tx.query('insert into studio.entries (kind, id, position, data) values ($1, $2, $3, $4)', [kind, entry.id, entry.position, JSON.stringify(entry)]);
       }
+      await registerSeedMedia(tx);
     }
     return key;
   });

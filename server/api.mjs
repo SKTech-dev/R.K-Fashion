@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import sharp from 'sharp';
 import { authenticate, cloud, currentAdmin, rateLimit, signOut } from './auth.mjs';
+import { cloudinaryEnabled, deleteFromCloudinary, uploadToCloudinary } from './cloudinary.mjs';
 import { getPortfolio, kinds, lockContent, mediaDir } from './data.mjs';
 import { brandSchema, entrySchemas, HttpError, inquirySchema, inquiryUpdateSchema, mediaUpdateSchema, validate, visitSchema } from './validation.mjs';
 
@@ -204,8 +205,18 @@ export function createApi(db, ipKey) {
     const id = randomUUID();
     const name = uploadName(req.get('x-file-name'));
     const objectKey = `${id}.webp`;
+    let storedKey = objectKey;
     let url = `/media/${objectKey}`;
-    if (externalStorage) {
+    const storage = cloudinaryEnabled ? 'cloudinary' : externalStorage ? 'supabase' : 'local';
+    if (storage === 'cloudinary') {
+      try {
+        const uploaded = await uploadToCloudinary(output.data, id, { filename: objectKey });
+        storedKey = uploaded.publicId;
+        url = uploaded.url;
+      } catch {
+        throw new HttpError(503, 'Cloudinary image storage is not available. Check your Cloudinary credentials.');
+      }
+    } else if (storage === 'supabase') {
       const { error } = await externalStorage.upload(objectKey, output.data, { contentType: 'image/webp', cacheControl: '31536000', upsert: false });
       if (error) throw new HttpError(503, 'Cloud image storage is not available. Check the configured bucket.');
       url = externalStorage.getPublicUrl(objectKey).data.publicUrl;
@@ -214,10 +225,11 @@ export function createApi(db, ipKey) {
       await writeFile(path.join(mediaDir, objectKey), output.data, { mode: 0o600, flag: 'wx' });
     }
     try {
-      const { rows: [media] } = await db.query(`insert into studio.media (id, object_key, name, url, storage, width, height, bytes) values ($1,$2,$3,$4,$5,$6,$7,$8) returning ${mediaSelect}`, [id, objectKey, name, url, externalStorage ? 'supabase' : 'local', output.info.width, output.info.height, output.info.size]);
+      const { rows: [media] } = await db.query(`insert into studio.media (id, object_key, name, url, storage, width, height, bytes) values ($1,$2,$3,$4,$5,$6,$7,$8) returning ${mediaSelect}`, [id, storedKey, name, url, storage, output.info.width, output.info.height, output.info.size]);
       res.status(201).json(media);
     } catch (error) {
-      if (externalStorage) await externalStorage.remove([objectKey]);
+      if (storage === 'cloudinary') await deleteFromCloudinary(storedKey).catch(() => undefined);
+      else if (storage === 'supabase') await externalStorage.remove([objectKey]);
       else await unlink(path.join(mediaDir, objectKey)).catch(() => undefined);
       throw error;
     }
@@ -240,7 +252,10 @@ export function createApi(db, ipKey) {
       const { rows: [used] } = await tx.query(`select kind, coalesce(data->>'name', data->>'headline', 'Brand information') as name from studio.entries
         where data->>'image' = $1 or data->>'storyImage' = $1 or exists (select 1 from jsonb_array_elements(coalesce(data->'images', '[]'::jsonb)) photo where photo->>'url' = $1) limit 1`, [asset.url]);
       if (used) throw new HttpError(409, `Remove this image from ${used.name} before deleting it.`);
-      if (asset.storage === 'supabase') {
+      if (asset.storage === 'cloudinary') {
+        try { await deleteFromCloudinary(asset.object_key); }
+        catch { throw new HttpError(503, 'Cloudinary image storage is not available.'); }
+      } else if (asset.storage === 'supabase') {
         const result = await externalStorage?.remove([asset.object_key]);
         if (!result || result.error) throw new HttpError(503, 'Cloud image storage is not available.');
       } else await unlink(path.join(mediaDir, asset.object_key)).catch((error) => { if (error.code !== 'ENOENT') throw error; });

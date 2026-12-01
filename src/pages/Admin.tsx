@@ -16,7 +16,7 @@ const navigation = [
 ];
 
 function Login({ onLogin }: { onLogin: (user: AdminUser) => void }) {
-  const { data: { brand } } = usePortfolio();
+  const { data: { brand, banners } } = usePortfolio();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -33,7 +33,7 @@ function Login({ onLogin }: { onLogin: (user: AdminUser) => void }) {
   }
 
   return <main className="admin-login">
-    <div className="admin-login-image"><Picture src="/images/campaign-01.webp" alt="" eager sizes="55vw" /><div><Wordmark /><p>{brand.label}</p></div></div>
+    <div className="admin-login-image"><Picture src={banners[0]?.image || brand.storyImage} alt="" eager sizes="55vw" /><div><Wordmark /><p>{brand.label}</p></div></div>
     <div className="admin-login-pane">
       <Link to="/" className="admin-view-site">View portfolio <ArrowUpRight size={15} /></Link>
       <div className="admin-login-content"><Kicker ruled>Private Workspace</Kicker><h1>Studio Console</h1><p>Sign in to manage the {brand.name} portfolio.</p>
