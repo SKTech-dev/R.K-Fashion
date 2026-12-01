@@ -2,16 +2,23 @@ import 'dotenv/config';
 import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { randomBytes, randomUUID } from 'node:crypto';
-import { PGlite } from '@electric-sql/pglite';
 import pg from 'pg';
+import seed from '../src/content/seed.json' with { type: 'json' };
+import seedMedia from './cloudinary-seed-media.json' with { type: 'json' };
 import { cloudinaryEnabled } from './cloudinary.mjs';
 
+export { seed };
 export const dataDir = path.resolve(process.env.PORTFOLIO_DATA_DIR || '.portfolio-data');
 export const mediaDir = path.join(dataDir, 'media');
 export const kinds = ['banners', 'collections', 'designs', 'gallery'];
-export const seed = JSON.parse(await readFile(new URL('../src/content/seed.json', import.meta.url), 'utf8'));
-const seedMedia = JSON.parse(await readFile(new URL('cloudinary-seed-media.json', import.meta.url), 'utf8'));
-const schema = await readFile(new URL('schema.sql', import.meta.url), 'utf8');
+
+async function loadSchema() {
+  for (const target of [new URL('schema.sql', import.meta.url), path.resolve(process.cwd(), 'server', 'schema.sql')]) {
+    try { return await readFile(target, 'utf8'); } catch { /* Try next location. */ }
+  }
+  throw new Error('Could not locate server/schema.sql.');
+}
+const schema = await loadSchema();
 
 const localToCloud = new Map(seedMedia.map((item) => [`/images/${item.file}`, item.url]));
 
@@ -47,8 +54,14 @@ function migrateEntryImages(data) {
 }
 
 export async function openDatabase() {
-  if (process.env.DATABASE_URL) {
-    const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 8, connectionTimeoutMillis: 8000 });
+  const connectionString = process.env.DATABASE_URL || process.env.NETLIFY_DB_URL || process.env.NETLIFY_DATABASE_URL;
+  if (connectionString) {
+    const pool = new pg.Pool({
+      connectionString,
+      max: process.env.NETLIFY ? 4 : 8,
+      idleTimeoutMillis: 30_000,
+      connectionTimeoutMillis: 8000,
+    });
     pool.on('error', (error) => console.error('PostgreSQL connection error:', error.message));
     return {
       query: pool.query.bind(pool),
@@ -67,6 +80,10 @@ export async function openDatabase() {
       },
     };
   }
+  if (process.env.NETLIFY) {
+    throw new Error('A hosted PostgreSQL DATABASE_URL (or NETLIFY_DB_URL) is required when running on Netlify.');
+  }
+  const { PGlite } = await import('@electric-sql/pglite');
   await mkdir(dataDir, { mode: 0o700, recursive: true });
   return PGlite.create({ dataDir: path.join(dataDir, 'postgres') });
 }
