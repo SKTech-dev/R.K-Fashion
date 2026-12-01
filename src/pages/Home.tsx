@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ActionLink, CollectionTile, ContactBand, DesignTile, Kicker, Picture, Reveal, SectionHeading, Seo } from '../components/editorial';
@@ -9,13 +9,30 @@ const mobilePortrait = /^\/images\/campaign-0[123]\.webp$/;
 function CampaignHero() {
   const { data: { brand, banners } } = usePortfolio();
   const [selected, setSelected] = useState(0);
+  const [paused, setPaused] = useState(false);
   const reduced = useReducedMotion();
   const index = selected % (banners.length || 1);
   const slide = banners[index];
   const firstImage = slide?.image === '/images/campaign-01.webp';
   const step = (direction: number) => setSelected((current) => (current % banners.length + direction + banners.length) % banners.length);
 
-  return <section className="hero" aria-label={`${brand.name} campaigns`} aria-roledescription={banners.length > 1 ? 'carousel' : undefined}>
+  useEffect(() => {
+    if (banners.length <= 1 || paused || reduced) return;
+    const timer = window.setTimeout(() => {
+      setSelected((current) => (current + 1) % banners.length);
+    }, 10000);
+    return () => window.clearTimeout(timer);
+  }, [banners.length, paused, reduced, selected]);
+
+  return <section
+    className="hero"
+    aria-label={`${brand.name} campaigns`}
+    aria-roledescription={banners.length > 1 ? 'carousel' : undefined}
+    onPointerEnter={(event) => { if (event.pointerType === 'mouse') setPaused(true); }}
+    onPointerLeave={(event) => { if (event.pointerType === 'mouse') setPaused(false); }}
+    onFocusCapture={(event) => { if (event.target.matches(':focus-visible')) setPaused(true); }}
+    onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }}
+  >
     <AnimatePresence initial={false}>
       {slide && <motion.div className="hero-media" key={slide.id} initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.65, ease: 'easeInOut' }}>
         <picture>
@@ -35,7 +52,7 @@ function CampaignHero() {
         </motion.div>
       </AnimatePresence>
       {banners.length > 1 && <div className="hero-controls">
-        <p aria-live="polite" aria-label={`Campaign ${index + 1} of ${banners.length}`}><span>{formatIndex(index + 1)}</span><span className="hero-counter-slash">/</span>{formatIndex(banners.length)}</p>
+        <p aria-live={paused || reduced ? 'polite' : 'off'} aria-label={`Campaign ${index + 1} of ${banners.length}`}><span>{formatIndex(index + 1)}</span><span className="hero-counter-slash">/</span>{formatIndex(banners.length)}</p>
         <div><button type="button" className="icon-button" aria-label="Previous campaign" onClick={() => step(-1)}><ArrowLeft size={18} strokeWidth={1.45} /></button><button type="button" className="icon-button" aria-label="Next campaign" onClick={() => step(1)}><ArrowRight size={18} strokeWidth={1.45} /></button></div>
       </div>}
     </div>

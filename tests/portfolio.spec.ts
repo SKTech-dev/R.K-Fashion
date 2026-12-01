@@ -18,6 +18,7 @@ test('editorial navigation, campaign carousel, filters, and full-screen photogra
   await expect(page.getByRole('button', { name: 'Open menu' })).toBeHidden();
   await expect(page.getByRole('link', { name: 'Instagram' })).toHaveCount(0);
   await expect(page.locator('footer').getByRole('link', { name: 'Facebook' })).toHaveAttribute('href', 'https://www.facebook.com/profile.php?id=100094462506282');
+  await expect(page.locator('footer').getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', /wa\.me\/94786622684/);
   await expect(page.getByText('Quiet by design.', { exact: true }).first()).toBeVisible();
   await page.getByRole('button', { name: 'Next campaign' }).click();
   await expect(page.getByText('In soft form.', { exact: true })).toBeVisible();
@@ -36,7 +37,7 @@ test('editorial navigation, campaign carousel, filters, and full-screen photogra
   await expect(viewer).toHaveCount(0);
   await page.getByRole('link', { name: /The Column Blazer/ }).click();
   await expect(page.getByText('Colorways', { exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Inquire on Facebook' })).toHaveAttribute('href', 'https://www.facebook.com/profile.php?id=100094462506282');
+  await expect(page.getByRole('link', { name: 'Inquire on WhatsApp' })).toHaveAttribute('href', /wa\.me\/94786622684.*The%20Column%20Blazer/);
 });
 
 test('mobile navigation opens the filterable lookbook without overflow', async ({ browser, baseURL }) => {

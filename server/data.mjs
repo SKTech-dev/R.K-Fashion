@@ -60,11 +60,25 @@ export async function initialize(db) {
         const updated = { ...galleryRow.data, alt: galleryRow.data.alt.replace(/^FORMA /, 'R.K Fashion ') };
         await tx.query("update studio.entries set data = $1, updated_at = now() where kind = 'gallery' and id = 'hard-light'", [JSON.stringify(updated)]);
       }
+      const { rows: contactSeeded } = await tx.query("select value from studio.settings where key = 'rk_contact_seeded'");
+      if (!contactSeeded.length) {
+        const { rows: [currentBrand] } = await tx.query("select data from studio.entries where kind = 'brand' and id = 'studio'");
+        if (currentBrand?.data && (!currentBrand.data.email || !currentBrand.data.whatsapp)) {
+          const updatedBrand = {
+            ...currentBrand.data,
+            email: currentBrand.data.email || 'rkfashion.lk@gmail.com',
+            whatsapp: currentBrand.data.whatsapp || '+94 78 662 2684',
+          };
+          await tx.query("update studio.entries set data = $1, updated_at = now() where kind = 'brand' and id = 'studio'", [JSON.stringify(updatedBrand)]);
+        }
+        await tx.query("insert into studio.settings (key, value) values ('rk_contact_seeded', '1')");
+      }
       return rows[0].value;
     }
 
     const key = randomBytes(32).toString('hex');
     await tx.query("insert into studio.settings (key, value) values ('ip_hash_key', $1)", [key]);
+    await tx.query("insert into studio.settings (key, value) values ('rk_contact_seeded', '1')");
     await tx.query("insert into studio.entries (kind, id, data) values ('brand', 'studio', $1)", [JSON.stringify(seed.brand)]);
     if (process.env.PORTFOLIO_SEED_DEMO !== 'false') {
       for (const kind of kinds) for (const entry of seed[kind]) {
