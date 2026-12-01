@@ -9,6 +9,7 @@
     "preview": "node server/index.mjs",
     "start": "node server/index.mjs",
     "admin:create": "node server/provision.mjs",
+    "db:migrate": "node server/migrate.mjs",
     "typecheck": "tsc --noEmit",
     "test": "playwright test"
   },
