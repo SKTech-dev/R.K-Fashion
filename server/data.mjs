@@ -41,7 +41,27 @@ export async function initialize(db) {
     await tx.query('select pg_advisory_xact_lock(587661201)');
     await tx.exec(schema);
     const { rows } = await tx.query("select value from studio.settings where key = 'ip_hash_key'");
-    if (rows.length) return rows[0].value;
+    if (rows.length) {
+      const { rows: [brandRow] } = await tx.query("select data from studio.entries where kind = 'brand' and id = 'studio'");
+      if (brandRow?.data?.name === 'FORMA') {
+        const brand = {
+          ...brandRow.data,
+          name: 'R.K Fashion',
+          storyIntro: brandRow.data.storyIntro?.replace(/^FORMA /, 'R.K Fashion ') ?? brandRow.data.storyIntro,
+          history: brandRow.data.history?.replace(/^FORMA /, 'R.K Fashion ') ?? brandRow.data.history,
+          facebook: !brandRow.data.facebook || brandRow.data.facebook === 'https://www.facebook.com/'
+            ? 'https://www.facebook.com/profile.php?id=100094462506282' : brandRow.data.facebook,
+          instagram: brandRow.data.instagram === 'https://www.instagram.com/' ? '' : brandRow.data.instagram,
+        };
+        await tx.query("update studio.entries set data = $1, updated_at = now() where kind = 'brand' and id = 'studio'", [JSON.stringify(brand)]);
+      }
+      const { rows: [galleryRow] } = await tx.query("select data from studio.entries where kind = 'gallery' and id = 'hard-light'");
+      if (galleryRow?.data?.alt?.startsWith('FORMA ')) {
+        const updated = { ...galleryRow.data, alt: galleryRow.data.alt.replace(/^FORMA /, 'R.K Fashion ') };
+        await tx.query("update studio.entries set data = $1, updated_at = now() where kind = 'gallery' and id = 'hard-light'", [JSON.stringify(updated)]);
+      }
+      return rows[0].value;
+    }
 
     const key = randomBytes(32).toString('hex');
     await tx.query("insert into studio.settings (key, value) values ('ip_hash_key', $1)", [key]);

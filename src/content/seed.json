@@ -1,12 +1,12 @@
 {
   "brand": {
-    "name": "FORMA",
+    "name": "R.K Fashion",
     "label": "Independent Fashion Studio",
     "tagline": "Quiet by design.",
     "description": "Considered silhouettes for the way we live now.",
     "storyTitle": "Clothes that leave room for you.",
-    "storyIntro": "FORMA is an independent clothing studio working at the intersection of structure and ease. We make clothes to live in, not just to be seen in.",
-    "history": "FORMA began in 2021 with a single black jacket, cut and recut at a small studio worktable. The question was simple: what would a wardrobe look like if everything in it felt essential? That question still guides each collection, from the first muslin to the final fitting.",
+    "storyIntro": "R.K Fashion is an independent clothing studio working at the intersection of structure and ease. We make clothes to live in, not just to be seen in.",
+    "history": "R.K Fashion began in 2021 with a single black jacket, cut and recut at a small studio worktable. The question was simple: what would a wardrobe look like if everything in it felt essential? That question still guides each collection, from the first muslin to the final fitting.",
     "mission": "To create quietly expressive clothing through precise cuts, thoughtful materials, and an honest approach to design.",
     "vision": "A wardrobe that grows more personal with time, where fewer pieces make space for more ways to wear them.",
     "philosophy": "We look to architecture, everyday rituals, and the way cloth falls on a moving body. Each design begins with a silhouette and is refined until the details feel necessary, never decorative.",
@@ -15,8 +15,8 @@
     "storyAlt": "Pattern pieces and fabric on a tailor's worktable in afternoon light",
     "email": "",
     "location": "London, United Kingdom",
-    "facebook": "https://www.facebook.com/",
-    "instagram": "https://www.instagram.com/",
+    "facebook": "https://www.facebook.com/profile.php?id=100094462506282",
+    "instagram": "",
     "whatsapp": "",
     "campaignUrl": ""
   },
@@ -50,7 +50,7 @@
     {"id":"nocturne-column-dress","name":"The Nocturne Column Dress","collectionId":"after-the-light","description":"A full-length satin dress with a long column shape and a clean neckline. The fabric picks up just enough light as it moves.","material":"Heavy satin","colors":["Black"],"sizes":["XS","S","M","L"],"images":[{"url":"/images/look-12.webp","alt":"Floor-length black satin Nocturne Column Dress at twilight"},{"url":"/images/look-12-detail.webp","alt":"Close detail of the Nocturne Dress's satin finish"}],"featured":false,"newArrival":false,"position":15}
   ],
   "gallery": [
-    {"id":"hard-light","name":"An Exercise in Shadow","category":"Campaign","image":"/images/campaign-01.webp","alt":"FORMA black wool campaign framed by architectural shadows","position":1},
+    {"id":"hard-light","name":"An Exercise in Shadow","category":"Campaign","image":"/images/campaign-01.webp","alt":"R.K Fashion black wool campaign framed by architectural shadows","position":1},
     {"id":"quiet-morning","name":"A Quiet Morning","category":"Lifestyle","image":"/images/collection-02.webp","alt":"A soft linen silhouette in morning light","position":2},
     {"id":"pattern-table","name":"At the Pattern Table","category":"Behind the Scenes","image":"/images/studio.webp","alt":"Hands working with fabric and paper patterns at the studio","position":3},
     {"id":"stone-courtyard","name":"The Stone Courtyard","category":"Campaign","image":"/images/campaign-02.webp","alt":"An ivory dress photographed in a stone courtyard","position":4},

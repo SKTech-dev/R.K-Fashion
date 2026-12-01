@@ -15,7 +15,7 @@ export function CollectionsPage() {
   const current = categories.includes(filter) ? filter : 'All';
   const shown = current === 'All' ? collections : collections.filter((item) => item.category === current);
   return <div className="shell interior-page">
-    <Seo title="Collections" description={`Explore seasonal collections from ${brand.name} Studio.`} image={collections[0]?.image} />
+    <Seo title="Collections" description={`Explore seasonal collections from ${brand.name}.`} image={collections[0]?.image} />
     <PageIntro eyebrow="Seasonal Editions" title="The Collections">Each collection is a chapter in an ongoing study of shape, cloth, and the way we dress.</PageIntro>
     <FilterBar values={['All', ...categories.filter((item) => item !== 'All')]} value={current} onChange={setFilter} label="Filter collections" />
     {shown.length ? <div className="collection-grid interior-grid">{shown.map((collection, index) => <CollectionTile collection={collection} index={index} summary key={collection.id} />)}</div> : loading ? <LoadingNote /> : <EmptyState title="No collections yet">The archive will be updated with our next edition.</EmptyState>}

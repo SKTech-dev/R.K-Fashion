@@ -1,4 +1,4 @@
-# FORMA Studio
+# R.K Fashion
 
 An editorial clothing portfolio, not a shop. The public site presents five seasonal collections, fifteen individual designs, a full-screen lookbook, campaign photography, the studio story, and an inquiry form. Demo photography was generated for the fictional collection.
 

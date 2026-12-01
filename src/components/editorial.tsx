@@ -80,7 +80,7 @@ function Footer() {
           <div><h2 className="kicker">Studio</h2><Link to="/our-story">Our Story</Link><Link to="/contact">Contact</Link>{brand.location && <p>{brand.location}</p>}</div>
           <div><h2 className="kicker">Follow Us</h2><SocialLinks labels /></div>
         </div>
-        <div className="footer-floor"><span>&copy; {new Date().getFullYear()} {brand.name} Studio</span><Link to="/admin">Studio Admin <ArrowUpRight size={13} strokeWidth={1.5} /></Link></div>
+        <div className="footer-floor"><span>&copy; {new Date().getFullYear()} {brand.name}</span><Link to="/admin">Studio Admin <ArrowUpRight size={13} strokeWidth={1.5} /></Link></div>
       </div>
     </footer>
   );
@@ -90,7 +90,7 @@ export function PublicLayout() {
   const { pathname } = useLocation();
   useEffect(() => {
     try {
-      const key = `forma:view:${pathname}`;
+      const key = `rk-fashion:view:${pathname}`;
       if (!sessionStorage.getItem(key)) {
         sessionStorage.setItem(key, '1');
         void api('/visit', json('POST', { path: pathname })).catch(() => undefined);
@@ -105,7 +105,7 @@ export function Seo({ title, description, image, noIndex = false }: { title?: st
   const { data: { brand } } = usePortfolio();
   const { pathname } = useLocation();
   useEffect(() => {
-    const pageTitle = title ? `${title} | ${brand.name} Studio` : `${brand.name} Studio | ${brand.tagline}`;
+    const pageTitle = title ? `${title} | ${brand.name}` : `${brand.name} | ${brand.tagline}`;
     document.title = pageTitle;
     const link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]') || document.createElement('link');
     const origin = link.href ? new URL(link.href).origin : window.location.origin;

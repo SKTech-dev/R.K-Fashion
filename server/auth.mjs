@@ -7,7 +7,7 @@ import { HttpError, loginSchema, validate } from './validation.mjs';
 
 const derive = promisify(scrypt);
 const options = { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 };
-const cookie = 'forma_studio_session';
+const cookie = 'rk_fashion_session';
 const sessionDuration = 8 * 60 * 60 * 1000;
 const supaOptions = { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, realtime: { transport: WebSocket } };
 const digest = (value) => createHash('sha256').update(value).digest('hex');

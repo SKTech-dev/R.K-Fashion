@@ -52,7 +52,7 @@ function pageMetadata(pathname, data) {
     if (record) { title = record.name; description = record.description; image = record.image || record.images?.[0]?.url || image; }
     else { title = 'Page not found'; noIndex = true; status = 404; }
   }
-  return { canonical, title: title ? `${title} | ${brand.name} Studio` : `${brand.name} Studio | ${brand.tagline}`, description, image, noIndex, status };
+  return { canonical, title: title ? `${title} | ${brand.name}` : `${brand.name} | ${brand.tagline}`, description, image, noIndex, status };
 }
 
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -132,7 +132,7 @@ async function start() {
   });
 
   const displayHost = host === '0.0.0.0' || host === '::' || (!explicitHost && host === '127.0.0.1') ? 'localhost' : host;
-  server.listen(port, host, () => console.log(`FORMA Studio running at http://${displayHost}:${server.address().port}`));
+  server.listen(port, host, () => console.log(`R.K Fashion running at http://${displayHost}:${server.address().port}`));
   const close = async () => {
     clearInterval(cleanup);
     if (vite) await vite.close();
@@ -143,4 +143,4 @@ async function start() {
   process.once('SIGTERM', close);
 }
 
-start().catch((error) => { console.error(`Could not start FORMA Studio: ${error.message}`); process.exit(1); });
+start().catch((error) => { console.error(`Could not start R.K Fashion: ${error.message}`); process.exit(1); });

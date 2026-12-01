@@ -43,7 +43,7 @@ export function ContactPage() {
   }
 
   return <div className="shell interior-page contact-page">
-    <Seo title="Contact" description={`Get in touch with ${brand.name} Studio about designs, collaborations, and the latest collections.`} />
+    <Seo title="Contact" description={`Get in touch with ${brand.name} about designs, collaborations, and the latest collections.`} />
     <PageIntro eyebrow="In Conversation" title="Get in touch.">For design questions, collaborations, or simply to say hello.</PageIntro>
     <div className="contact-layout">
       <section className="contact-info"><Kicker ruled>Find the Studio</Kicker><h2>Let&rsquo;s connect.</h2>

@@ -195,7 +195,7 @@ export function BrandEditor({ section }: { section: SettingsKind }) {
         </>}
         {section === 'social' && <>
           <Field label="Facebook Page URL" wide><input type="url" value={draft.facebook} onChange={(event) => change('facebook', event.target.value)} placeholder="https://www.facebook.com/yourstudio" maxLength={2048} /></Field>
-          <Field label="Instagram Profile URL" wide><input type="url" value={draft.instagram} onChange={(event) => change('instagram', event.target.value)} placeholder="https://www.instagram.com/yourstudio/" maxLength={2048} /></Field>
+          <Field label="Instagram Profile URL" note="Optional. Leave blank if there is no Instagram page." wide><input type="url" value={draft.instagram} onChange={(event) => change('instagram', event.target.value)} placeholder="https://www.instagram.com/yourstudio/" maxLength={2048} /></Field>
           <Field label="WhatsApp number" note="Include the international country code. An empty number opens WhatsApp without a recipient." wide><input type="tel" value={draft.whatsapp} onChange={(event) => change('whatsapp', event.target.value)} placeholder="+44 7700 900000" maxLength={30} /></Field>
           <Field label="Facebook Campaign URL" note="Optional. A public post link appears on the gallery page." wide><input type="url" value={draft.campaignUrl} onChange={(event) => change('campaignUrl', event.target.value)} placeholder="https://www.facebook.com/..." maxLength={2048} /></Field>
         </>}
